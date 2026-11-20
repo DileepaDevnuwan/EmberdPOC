@@ -27,3 +27,9 @@ EmberdPOC.Api/HardcodedData.bak-*/
 .DS_Store
 Thumbs.db
 .idea/
+
+# Local toolchains and build output
+.tools/
+target/
+vendor/
+*.log

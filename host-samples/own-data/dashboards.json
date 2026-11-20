@@ -1,0 +1,14 @@
+[
+  {
+    "id": "0a000000-0000-4000-8000-000000000001",
+    "code": "HOST_BRANCH_SALES",
+    "name": "Branch sales (host data)",
+    "description": "Built by the host from its own sales table. No OSOS Dashboard service call.",
+    "moduleCode": "SALES",
+    "widgets": [
+      { "id": "0b000000-0000-4000-8000-000000000001", "title": "Sales by branch", "chartTemplateCode": "BAR_VERTICAL", "labelField": "branch", "valueField": "amount", "x": 0, "y": 0, "cols": 6, "rows": 4 },
+      { "id": "0b000000-0000-4000-8000-000000000002", "title": "Sales by product", "chartTemplateCode": "PIE", "labelField": "product", "valueField": "amount", "x": 6, "y": 0, "cols": 6, "rows": 4 },
+      { "id": "0b000000-0000-4000-8000-000000000003", "title": "Sales by month", "chartTemplateCode": "LINE", "labelField": "month", "valueField": "amount", "x": 0, "y": 4, "cols": 12, "rows": 4 }
+    ]
+  }
+]

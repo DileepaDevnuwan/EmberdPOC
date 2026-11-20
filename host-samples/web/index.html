@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OSOS Dashboard host sample</title>
+  <link rel="stylesheet" href="/osos-dashboard/styles.css">
+  <link rel="stylesheet" href="/poc.css">
+  <script src="/app/boot.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div>
+      <h1 data-text="title">OSOS Dashboard host sample</h1>
+      <p id="host" class="muted">Loading host...</p>
+    </div>
+    <div class="bar-tools">
+      <label><span data-text="user">User</span> <select id="user-switch"></select></label>
+      <label><span data-text="module">Module</span>
+        <select id="module-switch"><option value="SALES">SALES</option><option value="HR">HR</option></select>
+      </label>
+      <button type="button" id="language-switch" class="ghost"></button>
+      <button type="button" id="theme-switch" class="ghost"></button>
+    </div>
+  </header>
+
+  <nav class="ways">
+    <label><input type="radio" name="way" value="1"> <strong>Way 1 · Direct</strong><span>OSOS elements + host proxy. No host code per call.</span></label>
+    <label><input type="radio" name="way" value="2"> <strong>Way 2 · Host endpoint + logic (A + B)</strong><span>Host endpoints with own logic for the Insight Hub and New dashboard; everything else through the proxy.</span></label>
+    <label><input type="radio" name="way" value="3"> <strong>Way 3 · Host data only (JSON)</strong><span>Host answers from its own data in the OSOS JSON shape. Insight Hub and viewer only.</span></label>
+  </nav>
+  <p id="flow" class="flow"></p>
+
+  <div class="shell">
+    <aside id="menu" class="menu"></aside>
+    <main class="page">
+      <div id="notice" class="notice" hidden></div>
+      <div id="page"></div>
+    </main>
+  </div>
+
+  <details class="log" open>
+    <summary>Calls made by this page</summary>
+    <pre id="log"></pre>
+  </details>
+
+  <script type="module" src="/app/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+    "name": "osos/dashboard-host",
+    "version": "1.1.0",
+    "description": "Connects a PHP product back end to the self-hosted OSOS Dashboard service.",
+    "type": "library",
+    "license": "proprietary",
+    "keywords": ["osos", "dashboard", "embed", "laravel"],
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5",
+        "orchestra/testbench": "^10.0"
+    },
+    "suggest": {
+        "laravel/framework": "Registers the proxy route, config and container bindings automatically (10.x, 11.x, 12.x)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Osos\\DashboardHost\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Osos\\DashboardHost\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Osos\\DashboardHost\\Laravel\\OsosDashboardServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "archive": {
+        "exclude": ["/vendor", "/tests", "/.phpunit.cache", "/composer.lock", "/phpunit.xml.dist", "/.gitignore"]
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

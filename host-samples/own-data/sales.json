@@ -1,0 +1,14 @@
+[
+  { "branch": "Muscat", "product": "Laptops", "month": "Jan", "amount": 42000 },
+  { "branch": "Muscat", "product": "Phones", "month": "Feb", "amount": 31000 },
+  { "branch": "Muscat", "product": "Tablets", "month": "Mar", "amount": 18000 },
+  { "branch": "Sohar", "product": "Laptops", "month": "Jan", "amount": 27000 },
+  { "branch": "Sohar", "product": "Phones", "month": "Feb", "amount": 22000 },
+  { "branch": "Sohar", "product": "Tablets", "month": "Mar", "amount": 9000 },
+  { "branch": "Salalah", "product": "Laptops", "month": "Jan", "amount": 19000 },
+  { "branch": "Salalah", "product": "Phones", "month": "Feb", "amount": 25000 },
+  { "branch": "Salalah", "product": "Tablets", "month": "Mar", "amount": 12000 },
+  { "branch": "Nizwa", "product": "Laptops", "month": "Jan", "amount": 14000 },
+  { "branch": "Nizwa", "product": "Phones", "month": "Feb", "amount": 16000 },
+  { "branch": "Nizwa", "product": "Tablets", "month": "Mar", "amount": 7000 }
+]

@@ -1,0 +1,10 @@
+server:
+  port: 8085
+
+osos:
+  dashboard:
+    base-url: ${OSOS_DASHBOARD_URL:http://localhost:5161}
+    client-id: ${OSOS_DASHBOARD_CLIENT_ID:osos_internal_dashboard}
+    client-secret: ${OSOS_DASHBOARD_CLIENT_SECRET}
+    route-prefix: /osos-dashboard/api/v1/embed
+    token-refresh-seconds: 60

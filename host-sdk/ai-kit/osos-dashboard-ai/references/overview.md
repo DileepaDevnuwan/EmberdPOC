@@ -69,8 +69,8 @@ Both packages contain no list pages: the product shows its own lists and opens a
 
 | Package | For | Get it from |
 | --- | --- | --- |
-| `@osos/dashboard` 21.1.0 | Angular 21 front ends | Nexus npm `npm-hosted` |
-| `@osos/dashboard-js` 21.1.0 | any front end (copy its files to the product's static folder) | Nexus npm `npm-hosted` |
+| `@osos/dashboard` 21.2.0 | Angular 21 front ends | Nexus npm `npm-hosted` |
+| `@osos/dashboard-js` 21.2.0 | any front end (copy its files to the product's static folder) | Nexus npm `npm-hosted` |
 | `om.osos:osos-dashboard-host` (Java, includes the proxy) | Spring Boot 3, Java 17+ | Nexus Maven `maven-releases` |
 | `osos/dashboard-host` (PHP, includes the proxy) | PHP 8.2+, Laravel or plain PHP | zip from the OSOS Dashboard team, installed with Composer |
 | `osos-dashboard-en-US.json` | the list of text keys to translate | delivered with the packages |

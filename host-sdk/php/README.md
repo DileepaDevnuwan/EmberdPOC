@@ -1,4 +1,4 @@
-# osos/dashboard-host 1.1.0
+# osos/dashboard-host 1.2.0
 
 Connects your PHP back end to the self-hosted **OSOS Dashboard service** (Dashboard.Web).
 
@@ -48,7 +48,7 @@ Our Nexus has no Composer repository yet, so pick one of these.
 }
 ```
 
-**C. Zip file (`artifact`)**: when OSOS sends you `osos-dashboard-host-1.1.0.zip`. Put the zip in a folder (for example `artifacts/`) and point Composer at the folder.
+**C. Zip file (`artifact`)**: when OSOS sends you `osos-dashboard-host-1.2.0.zip`. Put the zip in a folder (for example `artifacts/`) and point Composer at the folder.
 
 ```json
 {
@@ -546,5 +546,6 @@ vendor/bin/phpunit --testsuite Live
 
 ## Changes
 
+- 1.2.0: `importSeedPackage` (seed default dashboards into tenants), `SeedPackage`, `SeedImportRequest`, `SeedImportResult`, `SeedImportException`.
 - 1.1.0: one typed method per Dashboard.Web embed endpoint (107), integer enums, request builders, `DashboardFile` for downloads, `DashboardUser::$attributes`, client default module (`withModule`), list query values repeat the key, tokens cached per role/capability set.
 - 0.1.0: token service, proxy, Laravel provider, plain PHP front controller.

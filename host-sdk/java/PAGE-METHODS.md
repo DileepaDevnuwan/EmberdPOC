@@ -2,7 +2,7 @@
 
 For: the Java (Spring Boot) product team.
 
-This file lists, for every Dashboard page, each `OsosDashboardClient` call your back end makes, such as `client.createDashboard(...)`. All 107 methods of `om.osos:osos-dashboard-host:1.1.0` are covered.
+This file lists, for every Dashboard page, each `OsosDashboardClient` call your back end makes, such as `client.createDashboard(...)`. All 107 methods of `om.osos:osos-dashboard-host:1.2.0` are covered.
 
 - Use this when you write your own endpoints (Option A). With the proxy (Option B) the same calls happen without code; see `OPTION-B-GUIDE.md`.
 - `client` is the injected `OsosDashboardClient`. Each call runs as the user returned by your `OsosDashboardUserProvider` (id, roles, capabilities, tenant).

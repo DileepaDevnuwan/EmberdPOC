@@ -18,7 +18,7 @@
 
 ## 11. Checklist
 
-- [ ] Dependency `om.osos:osos-dashboard-host:1.1.0` added; `base-url`, `client-id`, `client-secret` come from environment or a secret store.
+- [ ] Dependency `om.osos:osos-dashboard-host:1.2.0` added; `base-url`, `client-id`, `client-secret` come from environment or a secret store.
 - [ ] `OsosDashboardUserProvider` returns the real user id, role names, capabilities and tenant id.
 - [ ] `/osos-dashboard/api/**` requires login.
 - [ ] `@osos/dashboard-js` files are served; `styles.css` and `main.js` are on the Dashboard pages.

@@ -28,7 +28,7 @@ Your JS bridge  ── fetch ──►  YOUR back end:  /osos-dashboard/api/v1/e
 
 | Item | Where |
 | --- | --- |
-| Java library `om.osos:osos-dashboard-host:1.1.0` | Nexus `maven-releases` |
+| Java library `om.osos:osos-dashboard-host:1.2.0` | Nexus `maven-releases` |
 | Browser package `@osos/dashboard-js` (Web Components: `main.js`, `styles.css`, `media/`, `assets/`) | Nexus npm (`npm-hosted`). Until it is published, OSOS sends you the `.tgz`. |
 | Dashboard service URL, client id and client secret | Sent to you privately. Never put the secret in Git, in a ticket or in the browser. |
 
@@ -58,7 +58,7 @@ Your JS bridge  ── fetch ──►  YOUR back end:  /osos-dashboard/api/v1/e
 <dependency>
     <groupId>om.osos</groupId>
     <artifactId>osos-dashboard-host</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
 </dependency>
 ```
 

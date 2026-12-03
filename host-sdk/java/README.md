@@ -32,7 +32,7 @@ Requirements: Java 17+, Spring Boot 3.x (Spring MVC / servlet).
     <dependency>
         <groupId>om.osos</groupId>
         <artifactId>osos-dashboard-host</artifactId>
-        <version>1.1.0</version>
+        <version>1.2.0</version>
     </dependency>
 </dependencies>
 ```
@@ -135,6 +135,8 @@ public class MyDashboardController {
     }
 }
 ```
+
+Since version 1.2.0 the client can seed default dashboards into tenants with `importSeedPackage` (see "Seed default dashboards").
 
 Since version 1.1.0 the client has one typed method for every Dashboard.Web embed endpoint (107 of 107, see the method reference below). The 1.0.0 method names still work: `getModules()` (= `listModules()`), `listDashboards(page)` (= `listAllDashboards(page)`), `listHubDashboards(moduleCode, page)` (= `getInsightHub(...)`), `getDashboard(id)` (= `getDashboard(id, false)`), `get(path)`, `send(...)` and `exchange(...)`.
 

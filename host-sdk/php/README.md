@@ -392,6 +392,29 @@ $file->saveTo('/tmp/' . $file->fileName);
 
 `savePrincipalAccess` replaces every grant of that role or user: read the current list with `getPrincipalAccess()` first and send the full list. The per-object alternatives are `shareDashboard($id, [ShareRequest::role('Sales')])` (owner only) and `saveDatasetAccess($datasetId, [...])` (the full grant list of the dataset). Revoke with `unshareDashboard($id, ShareRequest::unshare(PrincipalType::Role, 'Sales'))`.
 
+### Seed default dashboards into tenants
+
+A seed package is a JSON file with `connections` (each has a `key` and a suggested `code`), `modules` and the dashboards. `importSeedPackage` uploads the file to `POST /api/v1/seed-packages/import` with the configured client id and secret, and creates the default dashboards in each tenant. Every tenant must map every connection key of the package, either to an existing data source `code` of that tenant or to a `new` connection.
+
+```php
+$package = SeedPackage::fromFile(__DIR__ . '/seed/hr-overview.json');
+$package->connectionKeys();
+$package->connectionCodes();
+$package->modules();
+
+$result = $admin->importSeedPackage($package, [
+    SeedImportRequest::tenant('tenanta', [SeedImportRequest::existing('conn-1', 'HR_DB')]),
+    SeedImportRequest::tenant('tenantb', [
+        SeedImportRequest::newConnection('conn-1', 'HR_DB', 'HR DB', ConnectorType::MySql, 'db.example.com', 3306, 'hr', 'user', 'secret'),
+    ]),
+]);
+foreach ($result->results as $row) {
+    echo $row['tenantId'], ' ', $row['status'], ' ', $row['dashboardId'], PHP_EOL;
+}
+```
+
+A 400, 401, 403 or 429 answer throws `SeedImportException` (`status`, `errors`, `response`). Runnable sample: `host-samples/php/seed-import.php`.
+
 ## 10. Method reference
 
 Paths are relative to `{OSOS_DASHBOARD_URL}/api/v1/embed`. Every method except `requestToken`, `getConfig`, `getMyCapabilities`, `listModules` and `seedModules` takes the trailing `?string $moduleCode` (`X-Dashboard-Module`).

@@ -4,17 +4,26 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.NullNode;
 import jakarta.servlet.http.HttpServletRequest;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.function.Supplier;
 import om.osos.dashboard.host.DashboardGateway.DashboardCall;
 import om.osos.dashboard.host.model.PrincipalType;
+import om.osos.dashboard.host.model.SeedImportResult;
+import om.osos.dashboard.host.model.SeedTenant;
 import org.springframework.web.context.request.RequestAttributes;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 public class OsosDashboardClient extends DashboardEndpoints {
+
+    private static final String SEED_IMPORT_PATH = "/api/v1/seed-packages/import";
 
     private final DashboardGateway gateway;
     private final ObjectMapper mapper;
@@ -62,6 +71,60 @@ public class OsosDashboardClient extends DashboardEndpoints {
             return mapper.readTree(response.body());
         } catch (IOException e) {
             throw new OsosDashboardException(502, "Dashboard response is not JSON", response.body(), response.contentType());
+        }
+    }
+
+    public SeedImportResult importSeedPackage(SeedPackage seedPackage, List<SeedTenant> tenants) {
+        String boundary = "osos" + UUID.randomUUID().toString().replace("-", "");
+        byte[] options;
+        try {
+            options = mapper.writeValueAsBytes(Map.of(
+                    "clientId", gateway.clientId(),
+                    "clientSecret", gateway.clientSecret(),
+                    "tenants", tenants));
+        } catch (IOException e) {
+            throw new IllegalArgumentException("Seed import options cannot be written as JSON", e);
+        }
+        String fileName = seedPackage.fileName().replaceAll("[\"\r\n]", "");
+        ByteArrayOutputStream body = new ByteArrayOutputStream();
+        body.writeBytes(("--" + boundary + "\r\nContent-Disposition: form-data; name=\"file\"; filename=\""
+                + fileName + "\"\r\nContent-Type: application/json\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+        body.writeBytes(seedPackage.contents());
+        body.writeBytes(("\r\n--" + boundary + "\r\nContent-Disposition: form-data; name=\"options\"\r\n\r\n")
+                .getBytes(StandardCharsets.UTF_8));
+        body.writeBytes(options);
+        body.writeBytes(("\r\n--" + boundary + "--\r\n").getBytes(StandardCharsets.UTF_8));
+
+        DashboardResponse response;
+        try {
+            response = gateway.postAnonymous(SEED_IMPORT_PATH, body.toByteArray(), "multipart/form-data; boundary=" + boundary);
+        } catch (IOException e) {
+            throw new OsosDashboardException(502, "Dashboard call failed: " + e.getMessage());
+        }
+        if (!response.isSuccess()) {
+            throw new OsosDashboardException(response.status(), seedImportMessage(response), response.body(),
+                    response.contentType());
+        }
+        try {
+            return mapper.readValue(response.body(), SeedImportResult.class);
+        } catch (IOException e) {
+            throw new OsosDashboardException(502, "Dashboard response is not JSON", response.body(), response.contentType());
+        }
+    }
+
+    public SeedImportResult importSeedPackage(Path packageFile, List<SeedTenant> tenants) {
+        return importSeedPackage(SeedPackage.fromFile(packageFile, mapper), tenants);
+    }
+
+    private String seedImportMessage(DashboardResponse response) {
+        String message = "The seed package import failed with status " + response.status();
+        try {
+            JsonNode errors = mapper.readTree(response.body()).path("errors");
+            List<String> texts = new ArrayList<>();
+            errors.forEach(error -> texts.add(error.asText()));
+            return texts.isEmpty() ? message : message + ": " + String.join(" ", texts);
+        } catch (IOException | RuntimeException e) {
+            return message;
         }
     }
 

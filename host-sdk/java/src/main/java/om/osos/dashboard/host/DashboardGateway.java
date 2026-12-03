@@ -43,6 +43,14 @@ public class DashboardGateway {
         this.parametersHeader = parametersHeader(properties, mapper);
     }
 
+    String clientId() {
+        return properties.getClientId();
+    }
+
+    String clientSecret() {
+        return properties.getClientSecret();
+    }
+
     public DashboardTokenService tokens() {
         return tokens;
     }
@@ -65,6 +73,25 @@ public class DashboardGateway {
                     response.headers().firstValue("Content-Type").orElse(null),
                     response.headers().firstValue("Content-Disposition").orElse(null),
                     body.readAllBytes());
+        }
+    }
+
+    public DashboardResponse postAnonymous(String path, byte[] body, String contentType) throws IOException {
+        HttpRequest request = HttpRequest.newBuilder(URI.create(escapeUnsafe(baseUrl + path)))
+                .timeout(Duration.ofSeconds(properties.getRequestTimeoutSeconds()))
+                .POST(HttpRequest.BodyPublishers.ofByteArray(body))
+                .header("Content-Type", contentType)
+                .header("Accept", "application/json")
+                .build();
+        try {
+            HttpResponse<byte[]> response = http.send(request, HttpResponse.BodyHandlers.ofByteArray());
+            return new DashboardResponse(response.statusCode(),
+                    response.headers().firstValue("Content-Type").orElse(null),
+                    response.headers().firstValue("Content-Disposition").orElse(null),
+                    response.body());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IOException("Dashboard call was interrupted", e);
         }
     }
 

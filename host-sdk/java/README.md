@@ -228,6 +228,25 @@ if (admin.getExport(jobId).path("status").asInt() == DashboardExportStatus.Compl
 
 `savePrincipalAccess` replaces every grant of that role or user: read the current list with `getPrincipalAccess` first and send the full list. `shareDashboard` + `saveDatasetAccess` are the per-object alternative.
 
+### Seed default dashboards
+
+A seed package is a JSON file with `connections` (each has a `key` and a suggested `code`), `modules` and the dashboards. `importSeedPackage` uploads the file to `POST /api/v1/seed-packages/import` with the configured client id and secret, and creates the default dashboards in each tenant. Every tenant must map every connection key of the package, either to an existing data source `code` of that tenant or to a `new` connection.
+
+```java
+SeedPackage seedPackage = SeedPackage.fromFile(Path.of("seed/hr-overview.json"), mapper);
+seedPackage.connectionKeys();
+seedPackage.connectionCodes();
+seedPackage.modules();
+
+SeedImportResult result = client.importSeedPackage(seedPackage, List.of(
+        new SeedTenant("tenanta", List.of(SeedConnection.existing("conn-1", "HR_DB"))),
+        new SeedTenant("tenantb", List.of(SeedConnection.create("conn-1",
+                SeedNewConnection.of("HR_DB", "HR DB", ConnectorType.MySql, "db.example.com", 3306, "hr", "user", "secret"))))));
+result.results().forEach(row -> System.out.println(row.tenantId() + " " + row.status() + " " + row.dashboardId()));
+```
+
+A 400, 401, 403 or 429 answer throws `OsosDashboardException` (`getStatus()`; the message holds the server's `errors`). Runnable sample: `host-samples/java/src/main/java/om/osos/poc/SeedImportSample.java`.
+
 ### Method reference
 
 Generated from `catalog/endpoints.json` by `node tools/generate-endpoints.mjs` (which also generates `DashboardEndpoints.java`, the enums and `EndpointRoutingTest`). Methods marked "Module overload" also exist with a trailing `String moduleHeader`.

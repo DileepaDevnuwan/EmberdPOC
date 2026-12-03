@@ -8,6 +8,7 @@ use Osos\DashboardHost\Cache\InMemoryTokenCache;
 use Osos\DashboardHost\Cache\SessionTokenCache;
 use Osos\DashboardHost\Cache\TokenCache;
 use Osos\DashboardHost\Exception\InvalidPathException;
+use Osos\DashboardHost\Exception\SeedImportException;
 use Osos\DashboardHost\Exception\TokenRequestException;
 use Osos\DashboardHost\Exception\TransportException;
 use Osos\DashboardHost\Http\CurlTransport;
@@ -17,6 +18,7 @@ use Osos\DashboardHost\Http\HttpTransport;
 final class DashboardConnection
 {
     public const EMBED_PREFIX = '/api/v1/embed/';
+    public const SEED_IMPORT_PATH = '/api/v1/seed-packages/import';
 
     private const FORWARDED_HEADERS = [
         'content-type' => 'Content-Type',
@@ -90,6 +92,48 @@ final class DashboardConnection
         }
 
         return $response;
+    }
+
+    /**
+     * @param list<array<string, mixed>> $tenants items of Requests\SeedImportRequest::tenant()
+     *
+     * @throws SeedImportException
+     * @throws TransportException
+     */
+    public function importSeedPackage(SeedPackage $package, array $tenants): SeedImportResult
+    {
+        $options = json_encode([
+            'clientId' => $this->config->clientId,
+            'clientSecret' => $this->config->clientSecret(),
+            'tenants' => array_values($tenants),
+        ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+        $boundary = 'osos' . bin2hex(random_bytes(16));
+        $fileName = str_replace(['"', "\r", "\n"], '', $package->fileName);
+        $body = '--' . $boundary . "\r\n"
+            . 'Content-Disposition: form-data; name="file"; filename="' . $fileName . '"' . "\r\n"
+            . "Content-Type: application/json\r\n\r\n"
+            . $package->contents . "\r\n"
+            . '--' . $boundary . "\r\n"
+            . "Content-Disposition: form-data; name=\"options\"\r\n\r\n"
+            . $options . "\r\n"
+            . '--' . $boundary . "--\r\n";
+        unset($options);
+
+        $response = $this->transport->send(
+            'POST',
+            $this->config->baseUrl . self::SEED_IMPORT_PATH,
+            ['Content-Type' => 'multipart/form-data; boundary=' . $boundary, 'Accept' => 'application/json'],
+            $body,
+        );
+
+        if ($response->status < 200 || $response->status >= 300) {
+            $data = $response->decode();
+            $errors = is_array($data) && is_array($data['errors'] ?? null) ? array_map('strval', array_values($data['errors'])) : [];
+            throw new SeedImportException($response->status, $errors, $response);
+        }
+
+        return SeedImportResult::from($response);
     }
 
     public static function normalizePath(string $path): string

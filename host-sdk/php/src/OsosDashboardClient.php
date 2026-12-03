@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Osos\DashboardHost;
 
 use Osos\DashboardHost\Enums\PrincipalType;
+use Osos\DashboardHost\Exception\SeedImportException;
 use Osos\DashboardHost\Exception\TransportException;
 use Osos\DashboardHost\Http\HttpResponse;
 use stdClass;
@@ -49,6 +50,20 @@ final class OsosDashboardClient
     public function requestToken(array $parameters = []): DashboardResponse
     {
         return DashboardResponse::from($this->connection->tokens()->issue($this->user, $parameters));
+    }
+
+    /**
+     * @param list<array<string, mixed>> $tenants items of Requests\SeedImportRequest::tenant()
+     *
+     * @throws SeedImportException
+     * @throws TransportException
+     */
+    public function importSeedPackage(SeedPackage|string $package, array $tenants): SeedImportResult
+    {
+        return $this->connection->importSeedPackage(
+            $package instanceof SeedPackage ? $package : SeedPackage::fromFile($package),
+            $tenants,
+        );
     }
 
     public function getConfig(): DashboardResponse
